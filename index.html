@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-shapes">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>✨ My Tasks</h1>
+      <p id="dateText"></p>
+      <div class="stats">
+        <div class="stat">
+          <strong id="totalCount">0</strong>
+          <span>Total</span>
+        </div>
+        <div class="stat">
+          <strong id="doneCount">0</strong>
+          <span>Done</span>
+        </div>
+        <div class="stat">
+          <strong id="pendingCount">0</strong>
+          <span>Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="What needs to be done?" />
+      <button onclick="addTask()">
+        <span>+</span>
+      </button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div id="emptyMsg" class="empty-msg">
+      <p>🎉 No tasks! Add one above.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
